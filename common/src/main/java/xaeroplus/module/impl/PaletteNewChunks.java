@@ -160,7 +160,7 @@ public class PaletteNewChunks extends Module {
         return false;
     }
 
-    public boolean scanLinearPaletteOrder(final Palette<BlockState> palette, final LevelChunkSection section) {
+    public synchronized boolean scanLinearPaletteOrder(final Palette<BlockState> palette, final LevelChunkSection section) {
         // when chunk data is saved to disk, a new palette is created to pack only present ids
         // the new palette selects its ids in order of iterating over the backing BitStorage
         // so if the order does not match it wasn't saved prior to us loading it, and therefore is a newly generated chunk

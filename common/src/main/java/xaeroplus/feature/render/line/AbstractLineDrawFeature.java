@@ -60,7 +60,7 @@ public abstract class AbstractLineDrawFeature<T> implements DrawFeature {
     }
 
     protected float lineWidthScale(final DrawContext ctx) {
-        return 16f * (float) Mth.clamp(
+        return 16f * (float) Math.clamp(
             lineWidth() * ctx.fboScale(),
             0.1f * (ctx.worldmap() ? 1.0f : Globals.minimapScaleMultiplier),
             1000.0f

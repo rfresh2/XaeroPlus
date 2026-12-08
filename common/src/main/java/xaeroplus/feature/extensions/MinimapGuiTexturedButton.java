@@ -1,8 +1,8 @@
 package xaeroplus.feature.extensions;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import xaero.common.gui.TooltipButton;
@@ -39,7 +39,7 @@ public class MinimapGuiTexturedButton extends TooltipButton {
     }
 
     @Override
-    public void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    public void extractContents(GuiGraphicsExtractor guiGraphics) {
         int iconX = this.getX() + this.width / 2 - this.textureW / 2;
         int iconY = this.getY() + this.height / 2 - this.textureH / 2;
         int color = ColorHelper.getColor(64, 64, 64, 255);
@@ -52,6 +52,6 @@ public class MinimapGuiTexturedButton extends TooltipButton {
             }
         }
 
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, this.texture, iconX, iconY, (float)this.textureX, (float)this.textureY, this.textureW, this.textureH, this.factorW, this.factorH, color);
+        guiGraphics.blit(GuiPipeline.TEXTURED, this.texture, iconX, iconY, (float)this.textureX, (float)this.textureY, this.textureW, this.textureH, this.factorW, this.factorH, color);
     }
 }

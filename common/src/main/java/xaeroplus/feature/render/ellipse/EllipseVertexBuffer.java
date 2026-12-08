@@ -10,6 +10,7 @@ import com.mojang.renderpearl.api.commands.RenderPass;
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.DynamicGpuData;
+import net.minecraft.client.renderer.RenderPassLayouts;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 import org.joml.Vector4f;
@@ -88,8 +89,8 @@ public class EllipseVertexBuffer extends AbstractEllipseVertexBuffer<List<Ellips
         var indexType = autoIndexBuffer.type();
         var indexBuffer = autoIndexBuffer.getBuffer(indexCount);
         try (final RenderPass pass = RenderSystem.getDevice().createCommandEncoder()
-            .createRenderPass(() -> "XaeroPlus Ellipses", Minecraft.getInstance().gameRenderer.mainRenderTarget().getColorTextureView(), Optional.empty())) {
-            pass.setPipeline(RenderSystem.getCompiledPipeline(XaeroPlusShaders.ELLIPSES_PIPELINE));
+            .createRenderPass(() -> "XaeroPlus Ellipses", RenderPassLayouts.COLOR_ONLY, Minecraft.getInstance().gameRenderer.mainRenderTarget().getColorTextureView(), Optional.empty())) {
+            pass.setPipeline(RenderSystem.getCompiledPipeline(XaeroPlusShaders.ELLIPSES_PIPELINE, pass.activeSubpass()));
             RenderSystem.bindDefaultUniforms(pass);
             pass.setUniform("DynamicTransforms", dynamicTransformUniformBuffer.currentBuffer());
             pass.setUniform("EllipsesTransforms", uniformBuffer.currentBuffer());

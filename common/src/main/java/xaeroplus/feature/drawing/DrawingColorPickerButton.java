@@ -25,7 +25,7 @@ public class DrawingColorPickerButton extends TooltipButton {
     }
 
     @Override
-    public void extractContents(final GuiGraphicsExtractor guiGraphics, final int mouseX, final int mouseY, final float partialTick) {
+    public void extractContents(final GuiGraphicsExtractor guiGraphics) {
         var minX = getX() + 6;
         var minY = getY() + 6;
         if (isActive() && isHovered()) {

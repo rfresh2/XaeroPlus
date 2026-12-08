@@ -71,15 +71,15 @@ public class DrawOrderScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        drawFeatureList.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+        drawFeatureList.extractRenderState(guiGraphics);
         guiGraphics.centeredText(mc.font, title, width / 2, 5, ColorHelper.getColor(255, 255, 255, 255));
         guiGraphics.centeredText(mc.font, Component.translatable("xaeroplus.gui.draw_order.subtitle"), width / 2, height - 52, ColorHelper.getColor(255, 255, 255, 255));
-        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+        super.extractRenderState(guiGraphics);
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
     }
 
     @Override
@@ -179,13 +179,13 @@ public class DrawOrderScreen extends Screen {
         }
 
         @Override
-        public void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+        public void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics) {
             renderBackdrop(guiGraphics);
-            super.extractWidgetRenderState(guiGraphics, mouseX, mouseY, partialTicks);
+            super.extractWidgetRenderState(guiGraphics);
             if (dragging) {
                 var draggedEntry = getEntry(dragged);
-                draggedEntry.renderEntryText(guiGraphics, mouseX + draggedOffsetX, mouseY + draggedOffsetY);
-                var hoveredEntry = getEntryAtPosition(mouseX, mouseY);
+                draggedEntry.renderEntryText(guiGraphics, guiGraphics.mouseX() + draggedOffsetX, guiGraphics.mouseY() + draggedOffsetY);
+                var hoveredEntry = getEntryAtPosition(guiGraphics.mouseX(), guiGraphics.mouseY());
                 int hoveredIndex = hoveredEntry == null ? -1 : hoveredEntry.index;
                 if (hoveredIndex != -1 && hoveredIndex != dragged) {
                     String draggedId = drawOrderScreen.drawFeatureIdOrder.get(dragged);
@@ -196,7 +196,7 @@ public class DrawOrderScreen extends Screen {
                     drawOrderScreen.drawFeatureIdOrder.set(hoveredIndex, draggedId);
                     dragged = hoveredIndex;
                 }
-            } else if (dragged != -1 && (Math.abs(mouseX - dragStartX) > 5 || Math.abs(mouseY - dragStartY) > 5)) {
+            } else if (dragged != -1 && (Math.abs(guiGraphics.mouseX() - dragStartX) > 5 || Math.abs(guiGraphics.mouseY() - dragStartY) > 5)) {
                 dragging = true;
                 setFocused(null);
             }
@@ -242,15 +242,15 @@ public class DrawOrderScreen extends Screen {
 
 
         @Override
-        public void extractContent(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, boolean isMouseOver, float partialTicks) {
+        public void extractContent(GuiGraphicsExtractor guiGraphics, boolean hovered) {
             if (drawFeatureList.getSelected() != this) {
                 guiGraphics.fill(getContentX(), getContentY(), getContentX() + getContentWidth(), getContentY() + getContentHeight(), ColorHelper.getColor(68, 68, 68, 150));
                 guiGraphics.fill(getContentX() + 1, getContentY() + 1, getContentX() + getContentWidth() - 1, getContentY() + getContentHeight() - 1, ColorHelper.getColor(0, 0, 0, 150));
             }
             lastRenderX = getX();
             lastRenderY = getY();
-            lastMouseX = mouseX;
-            lastMouseY = mouseY;
+            lastMouseX = guiGraphics.mouseX();
+            lastMouseY = guiGraphics.mouseY();
             if (!drawFeatureList.dragging || drawFeatureList.dragged != index) {
                 renderEntryText(guiGraphics, getX(), getY() + 2);
             }

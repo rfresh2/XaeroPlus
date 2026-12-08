@@ -52,8 +52,8 @@ public class GuiMinimapWaypointTeleportCommandSettings extends Screen {
     }
 
     @Override
-    public void extractBackground(final GuiGraphicsExtractor guiGraphics, final int mouseX, final int mouseY, final float partialTick) {
-        super.extractBackground(guiGraphics, mouseX, mouseY, partialTick);
+    public void extractBackground(final GuiGraphicsExtractor guiGraphics) {
+        super.extractBackground(guiGraphics);
         guiGraphics.centeredText(
             this.font,
             this.title,

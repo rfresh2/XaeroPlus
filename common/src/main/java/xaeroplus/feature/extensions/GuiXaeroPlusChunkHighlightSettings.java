@@ -5,7 +5,6 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import xaero.lib.client.gui.GuiSettings;
 import xaero.lib.client.gui.ScreenBase;
-import xaero.lib.client.gui.ScreenBase;
 import xaero.map.gui.ScreenSwitchSettingEntry;
 import xaeroplus.settings.SettingLocation;
 import xaeroplus.settings.Settings;
@@ -18,11 +17,11 @@ public class GuiXaeroPlusChunkHighlightSettings extends GuiSettings {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int i, int j, float f) {
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
         if (this.escape instanceof ScreenBase) {
-            this.renderEscapeScreen(guiGraphics, 0, 0, f);
+            this.renderEscapeScreen();
         }
-        super.extractBackground(guiGraphics, i, j, f);
+        super.extractBackground(guiGraphics);
     }
 
     public static ScreenSwitchSettingEntry getScreenSwitchSettingEntry(Screen parent) {

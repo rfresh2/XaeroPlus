@@ -1,7 +1,6 @@
 package xaeroplus.module.impl;
 
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 import xaeroplus.Globals;
 import xaeroplus.feature.render.DrawFeatureFactory;
@@ -83,6 +82,6 @@ public class MapArtGrid extends Module {
     }
 
     public void setZoom(final int zoom) {
-        this.zoom = Mth.clamp(zoom, 0, 4);
+        this.zoom = Math.clamp(zoom, 0, 4);
     }
 }

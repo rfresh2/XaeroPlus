@@ -174,35 +174,35 @@ public abstract class MixinGuiMap extends ScreenBase implements IRightClickableE
             button -> setDrawingMode(DrawingMode.LINE_SEGMENT),
             () -> new Tooltip(xaeroPlus$prefix(Component.translatable("xaeroplus.gui.world_map.draw_line_segment"))),
             256, 256);
-        drawLineSegmentButton.visible = false;
+        drawLineSegmentButton.setVisible(false);
         drawInfiniteLineButton = new GuiTexturedButton(
             startDrawingButton.getX() + 16, drawLineSegmentButton.getY() + 20, 20, 20, 101, 0, 16, 16,
             Globals.guiTextures,
             button -> setDrawingMode(DrawingMode.INFINITE_LINE),
             () -> new Tooltip(xaeroPlus$prefix(Component.translatable("xaeroplus.gui.world_map.draw_infinite_line"))),
             256, 256);
-        drawInfiniteLineButton.visible = false;
+        drawInfiniteLineButton.setVisible(false);
         drawHighlightsButton = new GuiTexturedButton(
             startDrawingButton.getX() + 16, drawInfiniteLineButton.getY() + 20, 20, 20, 82, 0, 16, 16,
             Globals.guiTextures,
             button -> setDrawingMode(DrawingMode.HIGHLIGHT),
             () -> new Tooltip(xaeroPlus$prefix(Component.translatable("xaeroplus.gui.world_map.draw_highlights"))),
             256, 256);
-        drawHighlightsButton.visible = false;
+        drawHighlightsButton.setVisible(false);
         drawEllipseButton = new GuiTexturedButton(
             startDrawingButton.getX() + 16, drawHighlightsButton.getY() + 20, 20, 20, 137, 19, 17, 17,
             Globals.guiTextures,
             button -> setDrawingMode(DrawingMode.ELLIPSE),
             () -> new Tooltip(xaeroPlus$prefix(Component.translatable("xaeroplus.gui.world_map.draw_ellipse"))),
             256, 256);
-        drawEllipseButton.visible = false;
+        drawEllipseButton.setVisible(false);
         drawTextButton = new GuiTexturedButton(
             startDrawingButton.getX() + 16, drawEllipseButton.getY() + 20, 20, 20, 119, 0, 16, 16,
             Globals.guiTextures,
             button -> setDrawingMode(DrawingMode.TEXT),
             () -> new Tooltip(xaeroPlus$prefix(Component.translatable("xaeroplus.gui.world_map.draw_text"))),
             256, 256);
-        drawTextButton.visible = false;
+        drawTextButton.setVisible(false);
         var drawingModule = ModuleManager.getModule(Drawing.class);
         drawColorPickerButton = new DrawingColorPickerButton(
             startDrawingButton.getX() + 16,
@@ -211,7 +211,7 @@ public abstract class MixinGuiMap extends ScreenBase implements IRightClickableE
             drawingModule::getDrawingColor,
             button -> onColorPickerButton()
         );
-        drawColorPickerButton.visible = false;
+        drawColorPickerButton.setVisible(false);
         var colorPickerSize = 108;
         var colorPickerX = drawColorPickerButton.getX() + drawColorPickerButton.getWidth() + 4;
         var colorPickerY = startDrawingButton.getY() - 46;
@@ -222,14 +222,14 @@ public abstract class MixinGuiMap extends ScreenBase implements IRightClickableE
             drawingModule.getDrawingColor(),
             drawingModule::setDrawingColor
         );
-        drawColorPicker.visible = false;
+        drawColorPicker.setVisible(false);
         drawMeasurementToolButton = new GuiTexturedButton(
             startDrawingButton.getX() + 16, drawColorPickerButton.getY() + 20, 20, 20, 135, 0, 16, 16,
             Globals.guiTextures,
             button -> setDrawingMode(DrawingMode.MEASUREMENT),
             () -> new Tooltip(xaeroPlus$prefix(Component.translatable("xaeroplus.gui.world_map.draw_measurement_tool"))),
             256, 256);
-        drawMeasurementToolButton.visible = false;
+        drawMeasurementToolButton.setVisible(false);
         drawTextEntryField = new EditBox(Minecraft.getInstance().font, 0, 0, 150, 20, Component.nullToEmpty("Text:"));
         drawTextEntryField.setVisible(false);
         drawTextEntryField.setCursorPosition(0);
@@ -323,14 +323,14 @@ public abstract class MixinGuiMap extends ScreenBase implements IRightClickableE
             addButton(drawColorPickerButton);
             addButton(drawColorPicker);
             addButton(drawMeasurementToolButton);
-            drawLineSegmentButton.visible = true;
-            drawInfiniteLineButton.visible = true;
-            drawHighlightsButton.visible = true;
-            drawEllipseButton.visible = true;
-            drawTextButton.visible = true;
-            drawColorPickerButton.visible = true;
-            drawColorPicker.visible = colorPickerActive;
-            drawMeasurementToolButton.visible = true;
+            drawLineSegmentButton.setVisible(true);
+            drawInfiniteLineButton.setVisible(true);
+            drawHighlightsButton.setVisible(true);
+            drawEllipseButton.setVisible(true);
+            drawTextButton.setVisible(true);
+            drawColorPickerButton.setVisible(true);
+            drawColorPicker.setVisible(colorPickerActive);
+            drawMeasurementToolButton.setVisible(true);
         } else {
             xaeroPlus$stopDrawing();
         }
@@ -340,10 +340,10 @@ public abstract class MixinGuiMap extends ScreenBase implements IRightClickableE
     private void onColorPickerButton() {
         if (drawing) {
             colorPickerActive = !colorPickerActive;
-            drawColorPicker.visible = colorPickerActive;
+            drawColorPicker.setVisible(colorPickerActive);
         } else {
             colorPickerActive = false;
-            drawColorPicker.visible = false;
+            drawColorPicker.setVisible(false);
         }
     }
 
@@ -528,12 +528,12 @@ public abstract class MixinGuiMap extends ScreenBase implements IRightClickableE
         value = "INVOKE",
         target = "Lxaero/map/graphics/MapRenderHelper;restoreDefaultShaderBlendState()V"
     ), remap = true)
-    public void renderCoordinatesGotoTextEntryFields(final GuiGraphicsExtractor guiGraphics, final int scaledMouseX, final int scaledMouseY, final float partialTicks, final CallbackInfo ci) {
+    public void renderCoordinatesGotoTextEntryFields(final GuiGraphicsExtractor guiGraphics, final CallbackInfo ci) {
         if (!Settings.REGISTRY.worldMapUIAdditions.get()) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.gui.screen() != null && mc.gui.screen().getClass().equals(GuiMap.class)) {
-            if (drawing && drawTextEntryActive && drawingMode == DrawingMode.TEXT && drawTextEntryField.visible) {
-                drawTextEntryField.extractRenderState(guiGraphics, scaledMouseX, scaledMouseY, partialTicks);
+            if (drawing && drawTextEntryActive && drawingMode == DrawingMode.TEXT && drawTextEntryField.isVisible()) {
+                drawTextEntryField.extractRenderState(guiGraphics);
             }
         }
     }
@@ -768,11 +768,7 @@ public abstract class MixinGuiMap extends ScreenBase implements IRightClickableE
         ordinal = 0
     ), remap = true)
     public void renderMeasurementToolText(
-        final GuiGraphicsExtractor guiGraphics,
-        final int scaledMouseX,
-        final int scaledMouseY,
-        final float partialTicks,
-        final CallbackInfo ci
+        final GuiGraphicsExtractor guiGraphics, final CallbackInfo ci
     ) {
         if (!drawing) return;
         if (drawingMode != DrawingMode.MEASUREMENT) return;
@@ -782,9 +778,9 @@ public abstract class MixinGuiMap extends ScreenBase implements IRightClickableE
         int len = Mth.floor(line.length());
         int dx = line.x2() - line.x1();
         int dz = line.z2() - line.z1();
-        MapRenderHelper.drawCenteredStringWithBackground(guiGraphics, font, len + " blocks [" + dx + " x " + dz + "]", scaledMouseX, scaledMouseY - font.lineHeight, ColorHelper.getColor(255, 255, 255, 255), 0.0f, 0.0f, 0.0f, 0.4f);
+        MapRenderHelper.drawCenteredStringWithBackground(guiGraphics, font, len + " blocks [" + dx + " x " + dz + "]", guiGraphics.mouseX(), guiGraphics.mouseY() - font.lineHeight, ColorHelper.getColor(255, 255, 255, 255), 0.0f, 0.0f, 0.0f, 0.4f);
         var degreeStr = String.format("%.2f", line.angle());
-        MapRenderHelper.drawCenteredStringWithBackground(guiGraphics, font, degreeStr + "°", scaledMouseX, scaledMouseY + font.lineHeight, ColorHelper.getColor(255, 255, 255, 255), 0.0f, 0.0f, 0.0f, 0.4f);
+        MapRenderHelper.drawCenteredStringWithBackground(guiGraphics, font, degreeStr + "°", guiGraphics.mouseX(), guiGraphics.mouseY() + font.lineHeight, ColorHelper.getColor(255, 255, 255, 255), 0.0f, 0.0f, 0.0f, 0.4f);
     }
 
     @Unique
@@ -859,8 +855,8 @@ public abstract class MixinGuiMap extends ScreenBase implements IRightClickableE
                     removeWidget(drawTextEntryField);
                 }
                 drawTextEntryActive = true;
-                drawTextEntryField.setX(Mth.clamp((int) event.x() - (drawTextEntryField.getWidth() / 2), 5, width - drawTextEntryField.getWidth() - 5));
-                drawTextEntryField.setY(Mth.clamp((int) event.y() - (drawTextEntryField.getHeight() / 2), 5, height - drawTextEntryField.getHeight() - 5));
+                drawTextEntryField.setX(Math.clamp((int) event.x() - (drawTextEntryField.getWidth() / 2), 5, width - drawTextEntryField.getWidth() - 5));
+                drawTextEntryField.setY(Math.clamp((int) event.y() - (drawTextEntryField.getHeight() / 2), 5, height - drawTextEntryField.getHeight() - 5));
                 addWidget(drawTextEntryField);
                 drawTextEntryField.setVisible(true);
                 drawTextEntryField.setCursorPosition(0);
@@ -959,15 +955,15 @@ public abstract class MixinGuiMap extends ScreenBase implements IRightClickableE
         removeWidget(drawColorPicker);
         removeWidget(drawTextEntryField);
         removeWidget(drawMeasurementToolButton);
-        drawLineSegmentButton.visible = false;
-        drawInfiniteLineButton.visible = false;
-        drawHighlightsButton.visible = false;
-        drawEllipseButton.visible = false;
-        drawTextButton.visible = false;
-        drawColorPickerButton.visible = false;
-        drawColorPicker.visible = false;
-        drawTextEntryField.visible = false;
-        drawMeasurementToolButton.visible = false;
+        drawLineSegmentButton.setVisible(false);
+        drawInfiniteLineButton.setVisible(false);
+        drawHighlightsButton.setVisible(false);
+        drawEllipseButton.setVisible(false);
+        drawTextButton.setVisible(false);
+        drawColorPickerButton.setVisible(false);
+        drawColorPicker.setVisible(false);
+        drawTextEntryField.setVisible(false);
+        drawMeasurementToolButton.setVisible(false);
         this.init(width, height);
     }
 
@@ -1023,8 +1019,8 @@ public abstract class MixinGuiMap extends ScreenBase implements IRightClickableE
 
     @Inject(method = "extractRenderState", at = @At("HEAD"))
     public void panMapOnRender(
-        final CallbackInfo ci,
-        @Local(argsOnly = true) final float partialTicks
+        final GuiGraphicsExtractor guiGraphics,
+        final CallbackInfo ci
     ) {
         if (!pan) return;
         Minecraft mc = Minecraft.getInstance();
@@ -1032,8 +1028,8 @@ public abstract class MixinGuiMap extends ScreenBase implements IRightClickableE
         double mouseY = Misc.getMouseY(mc, true);
         double mouseDeltaX = mouseX - panMouseStartX;
         double mouseDeltaY = mouseY - panMouseStartY;
-        double panDeltaX = (partialTicks * mouseDeltaX) / destScale;
-        double panDeltaZ = (partialTicks * mouseDeltaY) / destScale;
+        double panDeltaX = (guiGraphics.partialTicks() * mouseDeltaX) / destScale;
+        double panDeltaZ = (guiGraphics.partialTicks() * mouseDeltaY) / destScale;
         cameraX += panDeltaX;
         cameraZ += panDeltaZ;
     }
@@ -1046,9 +1042,6 @@ public abstract class MixinGuiMap extends ScreenBase implements IRightClickableE
     ), remap = true)
     public void renderTileSelectionSize(
         final GuiGraphicsExtractor guiGraphics,
-        final int scaledMouseX,
-        final int scaledMouseY,
-        final float partialTicks,
         final CallbackInfo ci
     ) {
         if (!Settings.REGISTRY.worldMapUIAdditions.get()) return;
@@ -1059,7 +1052,7 @@ public abstract class MixinGuiMap extends ScreenBase implements IRightClickableE
         if (sideLen <= 1 && heightLen <= 1) return;
         // todo: it'd be better if we could render this directly on the highlight
         //  but we need a function for map -> screen coordinates translation
-        MapRenderHelper.drawCenteredStringWithBackground(guiGraphics, font, sideLen + " x " + heightLen, scaledMouseX, scaledMouseY - font.lineHeight, ColorHelper.getColor(255, 255, 255, 255), 0.0f, 0.0f, 0.0f, 0.4f);
+        MapRenderHelper.drawCenteredStringWithBackground(guiGraphics, font, sideLen + " x " + heightLen, guiGraphics.mouseX(), guiGraphics.mouseY() - font.lineHeight, ColorHelper.getColor(255, 255, 255, 255), 0.0f, 0.0f, 0.0f, 0.4f);
     }
 
     @Inject(method = "keyPressed", at = @At("HEAD"), cancellable = true, remap = true)

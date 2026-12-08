@@ -284,7 +284,7 @@ public class Drawing extends Module {
             String value = text.value();
             int valueFontWidth = mc.font.width(value);
             int valueHeight = mc.font.lineHeight;
-            float textScale = text.scale() * 2.0f * Mth.clamp(
+            float textScale = text.scale() * 2.0f * Math.clamp(
               1f / viewScale,
               1f,
               1000f
@@ -416,8 +416,8 @@ public class Drawing extends Module {
         final int maxZ
     ) {
         if (!ellipse.intersects(minX, maxX, minZ, maxZ)) return false;
-        var closestX = Mth.clamp(ellipse.centerX(), minX, maxX);
-        var closestZ = Mth.clamp(ellipse.centerZ(), minZ, maxZ);
+        var closestX = Math.clamp(ellipse.centerX(), minX, maxX);
+        var closestZ = Math.clamp(ellipse.centerZ(), minZ, maxZ);
         var furthestX = Math.max(Math.abs((long) minX - ellipse.centerX()), Math.abs((long) maxX - ellipse.centerX()));
         var furthestZ = Math.max(Math.abs((long) minZ - ellipse.centerZ()), Math.abs((long) maxZ - ellipse.centerZ()));
         var minNormalizedDistance = normalizedEllipseDistance(ellipse, closestX - ellipse.centerX(), closestZ - ellipse.centerZ());
@@ -479,7 +479,7 @@ public class Drawing extends Module {
 
     private int getSnapThreshold(final double scale) {
         var scalar = 1.0 / scale;
-        return Mth.clamp(Mth.floor(SNAP_THRESHOLD * scalar), 10, 1000);
+        return Math.clamp(Mth.floor(SNAP_THRESHOLD * scalar), 10, 1000);
     }
 
     public void clearAll() {

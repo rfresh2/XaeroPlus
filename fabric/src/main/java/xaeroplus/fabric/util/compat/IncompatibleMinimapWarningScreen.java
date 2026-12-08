@@ -72,8 +72,8 @@ public class IncompatibleMinimapWarningScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+        super.extractRenderState(guiGraphics);
         guiGraphics.centeredText(this.font, titleComponent, this.width / 2, 50, ColorHelper.getColor(255, 255, 255, 255));
         int i = this.width / 2 - this.message.getWidth() / 2;
         this.message.visitLines(TextAlignment.LEFT, i, 75, 18, guiGraphics.textRenderer());

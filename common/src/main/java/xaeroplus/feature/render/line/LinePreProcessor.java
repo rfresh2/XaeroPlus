@@ -1,6 +1,5 @@
 package xaeroplus.feature.render.line;
 
-import net.minecraft.util.Mth;
 import xaeroplus.util.ChunkUtils;
 
 import java.util.ArrayList;
@@ -61,7 +60,7 @@ public class LinePreProcessor {
             int maxZ = Math.max(line.z1(), line.z2());
             int z1 = minZ;
             while (z1 < maxZ) {
-                int z2 = Mth.clamp(z1 + MAX_LINE_LENGTH, minZ, maxZ);
+                int z2 = Math.clamp(z1 + MAX_LINE_LENGTH, minZ, maxZ);
                 Line l = new Line(x, z1, x, z2);
                 lines.add(l);
                 z1 = z2;
@@ -72,7 +71,7 @@ public class LinePreProcessor {
             int maxX = Math.max(line.x1(), line.x2());
             int x1 = minX;
             while (x1 < maxX) {
-                int x2 = Mth.clamp(x1 + MAX_LINE_LENGTH, minX, maxX);
+                int x2 = Math.clamp(x1 + MAX_LINE_LENGTH, minX, maxX);
                 Line l = new Line(x1, z, x2, z);
                 lines.add(l);
                 x1 = x2;
@@ -89,7 +88,7 @@ public class LinePreProcessor {
                 int z1 = minZ;
                 while (z1 < maxZ) {
                     double x1 = (z1 - intercept) / slope;
-                    int z2 = Mth.clamp(z1 + MAX_LINE_LENGTH, minZ, maxZ);
+                    int z2 = Math.clamp(z1 + MAX_LINE_LENGTH, minZ, maxZ);
                     double x2 = (z2 - intercept) / slope;
                     int xx1 = (int) Math.round(x1);
                     int xx2 = (int) Math.round(x2);
@@ -103,7 +102,7 @@ public class LinePreProcessor {
                 int x1 = minX;
                 while (x1 < maxX) {
                     double z1 = slope * x1 + intercept;
-                    int x2 = Mth.clamp(x1 + MAX_LINE_LENGTH, minX, maxX);
+                    int x2 = Math.clamp(x1 + MAX_LINE_LENGTH, minX, maxX);
                     double z2 = slope * x2 + intercept;
                     int zz1 = (int) Math.round(z1);
                     int zz2 = (int) Math.round(z2);

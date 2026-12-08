@@ -4,7 +4,6 @@ import it.unimi.dsi.fastutil.longs.Long2LongMap;
 import it.unimi.dsi.fastutil.objects.ReferenceSet;
 import net.lenni0451.lambdaevents.EventHandler;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -84,7 +83,7 @@ public class LavaColumns extends Module {
 
     private int colorFunction(long pos, long columnHeight) {
         if (columnHeight < minColumnHeight) return 0;
-        int alpha = Mth.clamp(alphaShift + (((int) columnHeight) * alphaStep), 0, 255);
+        int alpha = Math.clamp(alphaShift + (((int) columnHeight) * alphaStep), 0, 255);
         return ColorHelper.getColorWithAlpha(color, alpha);
     }
 

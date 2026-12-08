@@ -1,16 +1,19 @@
 name: act gametest
 
-# act workflow_dispatch -W .github/workflows/act.yml
+# act workflow_dispatch -W .github/workflows/act-gametest.yml
 
 on:
   workflow_dispatch:
 
 env:
-  MINECRAFT_VERSION: "26.3"
+  MINECRAFT_VERSION: "26.4"
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        graphics_backend: [vulkan, opengl]
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
@@ -24,8 +27,13 @@ jobs:
       - name: Elevate wrapper permissions
         run: chmod +x ./gradlew
 
-      - name: Setup XVFB
-        run: sudo apt update && sudo apt install -y xvfb
+      - name: Install headless graphics drivers
+        run: sudo apt update && sudo apt install -y xvfb xauth mesa-vulkan-drivers libegl1 libegl-mesa0 libgl1-mesa-dri
 
       - name: Run Gametest
-        run: ./gradlew fabric:runProdTest
+        env:
+          MC_GRAPHICS_BACKEND: ${{ matrix.graphics_backend }}
+          SDL_VIDEO_FORCE_EGL: "1"
+        run: |
+          ./gradlew fabric:runProdTest
+          grep -iF "Using graphics backend ${MC_GRAPHICS_BACKEND}," fabric/build/runProdTest/logs/latest.log

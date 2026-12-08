@@ -5,7 +5,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.font.TextRenderable;
 import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.util.Mth;
 import org.joml.Matrix4f;
 import xaeroplus.Globals;
 import xaeroplus.feature.render.DrawContext;
@@ -24,7 +23,7 @@ public abstract class AbstractTextDrawFeature implements DrawFeature {
         var texts = getTexts();
         for (var text : texts) {
             float xpMinimapScalar = (float) Globals.minimapScaleMultiplier / (float) Globals.minimapSizeMultiplier;
-            float textScale = text.scale() * 2.0f * (float) Mth.clamp(
+            float textScale = text.scale() * 2.0f * (float) Math.clamp(
                 (ctx.worldmap() ? 1f : xpMinimapScalar) / ctx.fboScale(),
                 0.1f * (ctx.worldmap() ? 1.0f : xpMinimapScalar),
                 1000f

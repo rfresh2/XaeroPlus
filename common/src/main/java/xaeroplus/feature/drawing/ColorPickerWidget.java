@@ -11,7 +11,6 @@ import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 import xaeroplus.util.Color;
 import xaeroplus.util.ColorHelper;
 
@@ -186,14 +185,14 @@ public class ColorPickerWidget extends AbstractWidget {
     }
 
     @Override
-    public void extractWidgetRenderState(final GuiGraphicsExtractor guiGraphics, final int mouseX, final int mouseY, final float partialTick) {
+    protected void extractWidgetRenderState(final GuiGraphicsExtractor guiGraphics) {
         guiGraphics.fill(getX(), getY(), getX() + width, getY() + height, ColorHelper.getColor(0, 0, 0, 255));
         renderColorGradient(guiGraphics);
         renderHueBar(guiGraphics);
         renderAlphaBar(guiGraphics);
         renderSelectors(guiGraphics);
-        renderColorPresets(guiGraphics, mouseX, mouseY);
-        renderColorEntries(guiGraphics, mouseX, mouseY, partialTick);
+        renderColorPresets(guiGraphics, guiGraphics.mouseX(), guiGraphics.mouseY());
+        renderColorEntries(guiGraphics, guiGraphics.mouseX(), guiGraphics.mouseY(), guiGraphics.partialTicks());
     }
 
     private void renderColorPresets(final GuiGraphicsExtractor guiGraphics, final int mouseX, final int mouseY) {
@@ -234,7 +233,7 @@ public class ColorPickerWidget extends AbstractWidget {
                 labelY,
                 channel.labelColor
             );
-            entry.extractWidgetRenderState(guiGraphics, mouseX, mouseY, partialTick);
+            entry.extractWidgetRenderState(guiGraphics);
         }
     }
 
@@ -512,7 +511,7 @@ public class ColorPickerWidget extends AbstractWidget {
     }
 
     float normalized(final double position, final int start, final int length) {
-        return Mth.clamp((float) ((position - start) / (length - 1)), 0.0f, 1.0f);
+        return Math.clamp((float) ((position - start) / (length - 1)), 0.0f, 1.0f);
     }
 
     int gradientX() {

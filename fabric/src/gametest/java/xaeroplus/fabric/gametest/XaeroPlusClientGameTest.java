@@ -120,7 +120,7 @@ public class XaeroPlusClientGameTest implements FabricClientGameTest {
             clickButtonContaining(context, "xaeroplus.gui.world_map.start_drawing");
             clickButton(context, DrawingColorPickerButton.class);
             waitFor(context, "drawing color picker", mc -> mc.gui.screen() != null && mc.gui.screen().children().stream()
-                .anyMatch(child -> child instanceof ColorPickerWidget colorPicker && colorPicker.visible));
+                .anyMatch(child -> child instanceof ColorPickerWidget colorPicker && colorPicker.isVisible()));
             takeScreenshot(context, "world_map_drawing_color_picker");
             clickButtonContaining(context, "xaeroplus.gui.world_map.start_drawing");
             context.runOnClient(mc -> {

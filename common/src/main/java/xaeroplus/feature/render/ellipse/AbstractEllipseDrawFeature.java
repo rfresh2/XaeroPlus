@@ -60,7 +60,7 @@ public abstract class AbstractEllipseDrawFeature<T> implements DrawFeature {
     }
 
     protected float thicknessScale(final DrawContext ctx) {
-        return 16.0f * (float) Mth.clamp(
+        return 16.0f * (float) Math.clamp(
             thickness() * ctx.fboScale(),
             0.1f * (ctx.worldmap() ? 1.0f : Globals.minimapScaleMultiplier),
             1000.0f

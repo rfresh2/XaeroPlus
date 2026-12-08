@@ -11,6 +11,7 @@ import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
 import it.unimi.dsi.fastutil.longs.Long2LongMap;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.DynamicGpuData;
+import net.minecraft.client.renderer.RenderPassLayouts;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 import org.joml.Vector4f;
@@ -83,8 +84,8 @@ public class HighlightVertexBuffer extends AbstractHighlightVertexBuffer {
         var indexType = autoIndexBuffer.type();
         var indexBuffer = autoIndexBuffer.getBuffer(indexCount);
         try (final RenderPass pass = RenderSystem.getDevice().createCommandEncoder()
-            .createRenderPass(() -> "XaeroPlus Highlight Vertex Buffer", Minecraft.getInstance().gameRenderer.mainRenderTarget().getColorTextureView(), Optional.empty())) {
-            pass.setPipeline(RenderSystem.getCompiledPipeline(XaeroPlusShaders.HIGHLIGHT_PIPELINE));
+            .createRenderPass(() -> "XaeroPlus Highlight Vertex Buffer", RenderPassLayouts.COLOR_ONLY, Minecraft.getInstance().gameRenderer.mainRenderTarget().getColorTextureView(), Optional.empty())) {
+            pass.setPipeline(RenderSystem.getCompiledPipeline(XaeroPlusShaders.HIGHLIGHT_PIPELINE, pass.activeSubpass()));
             RenderSystem.bindDefaultUniforms(pass); // Projection
             pass.setUniform("DynamicTransforms", dynamicTransformUniformBuffer.currentBuffer());
             pass.setUniform("HighlightTransforms", uniformBuffer.currentBuffer());

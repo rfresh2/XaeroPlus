@@ -26,9 +26,9 @@ val xaerolib_version: String by ext.properties
 dependencyResolutionManagement {
 	versionCatalogs {
 		create("libs") {
-			library("fabric-loader", "net.fabricmc:fabric-loader:0.19.5")
+			library("fabric-loader", "net.fabricmc:fabric-loader:0.20.1")
 			library("forge", "net.minecraftforge:forge:26.2-64.0.8")
-			library("fabric-api", "net.fabricmc.fabric-api:fabric-api:0.163.0+$minecraft_version")
+			library("fabric-api", "net.fabricmc.fabric-api:fabric-api:0.169.0+26.4")
 			library("neoforge", "net.neoforged:neoforge:26.3.0.76")
 			library("worldmap-fabric", "maven.modrinth:xaeros-world-map:fabric-$minecraft_version-$worldmap_version_fabric")
 			library("worldmap-forge", "maven.modrinth:xaeros-world-map:forge-$minecraft_version-$worldmap_version_forge")
@@ -44,16 +44,16 @@ dependencyResolutionManagement {
             library("caffeine", "com.github.ben-manes.caffeine:caffeine:3.2.4")
 			library("lambdaEvents", "net.lenni0451:LambdaEvents:2.4.2")
             library("sqlite", "org.rfresh.xerial:sqlite-jdbc:3.54.1.0") // relocated xerial sqlite to avoid conflicts with other mods
-			library("immediatelyfast", "maven.modrinth:immediatelyfast:1.17.1+$minecraft_version-fabric")
-			library("immediatelyfast-neo", "maven.modrinth:immediatelyfast:1.17.1+$minecraft_version-neoforge")
+			library("immediatelyfast", "maven.modrinth:immediatelyfast:1.17.1+26.3-fabric")
+			library("immediatelyfast-neo", "maven.modrinth:immediatelyfast:1.17.1+26.3-neoforge")
 			library("modmenu", "maven.modrinth:modmenu:21.0.0")
-			library("sodium-fabric", "net.caffeinemc:sodium-fabric:0.9.2+mc$minecraft_version")
-            library("sodium-neoforge", "net.caffeinemc:sodium-neoforge-mod:0.9.2+mc$minecraft_version")
+			library("sodium-fabric", "net.caffeinemc:sodium-fabric:0.9.4+mc$minecraft_version")
+            library("sodium-neoforge", "net.caffeinemc:sodium-neoforge-mod:0.9.4+mc$minecraft_version")
             library("spark-fabric", "maven.modrinth:spark:1.10.187-fabric")
             library("oldbiomes", "com.github.rfresh2:OldBiomes:1.0.0")
-            library("baritone-fabric", "com.github.rfresh2:baritone-fabric:$minecraft_version-SNAPSHOT")
-            library("baritone-forge", "com.github.rfresh2:baritone-forge:$minecraft_version-SNAPSHOT")
-            library("baritone-neoforge", "com.github.rfresh2:baritone-neoforge:$minecraft_version-SNAPSHOT")
+            library("baritone-fabric", "com.github.rfresh2:baritone-fabric:26.3-SNAPSHOT")
+            library("baritone-forge", "com.github.rfresh2:baritone-forge:26.3-SNAPSHOT")
+            library("baritone-neoforge", "com.github.rfresh2:baritone-neoforge:26.3-SNAPSHOT")
 		}
 	}
 }
@@ -61,6 +61,6 @@ dependencyResolutionManagement {
 include("common")
 include("fabric")
 //include("forge")
-include("neo")
+//include("neo")
 
 rootProject.name = "XaeroPlus"

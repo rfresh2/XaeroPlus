@@ -1,12 +1,13 @@
 package xaeroplus.feature.render.shaders;
 
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.renderpearl.api.pipeline.*;
 import com.mojang.renderpearl.api.textures.AddressMode;
 import com.mojang.renderpearl.api.textures.FilterMode;
 import net.minecraft.client.renderer.BindGroupLayouts;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.resources.Identifier;
@@ -17,6 +18,7 @@ import xaero.lib.client.graphics.shader.CustomUniform;
 import xaero.lib.client.graphics.shader.LibShaders;
 import xaero.map.WorldMap;
 
+import java.util.Optional;
 import java.util.OptionalDouble;
 
 public class XaeroPlusShaders {
@@ -110,20 +112,25 @@ public class XaeroPlusShaders {
         setEllipsesFrameSize(width, height);
     }
 
-    public static final RenderPipeline TEXT_NO_CULL_RP = RenderPipeline.builder(RenderPipelines.WORLD_TEXT_SNIPPET)
+    public static final RenderPipeline TEXT_NO_CULL_RP = RenderPipeline.builder(RenderPipelines.GLOBALS_SNIPPET)
         .withLocation(Identifier.fromNamespaceAndPath("xaeroplus", "pipeline/text_no_cull"))
+        .withBindGroupLayout(BindGroupLayouts.PROJECTION)
+        .withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS)
+        .withBindGroupLayout(BindGroupLayouts.SAMPLER0)
         .withVertexShader("core/text")
         .withFragmentShader("core/text")
-        .withCull(false)
+        .withPrimitiveTopology(PrimitiveTopology.QUADS)
+        .withVertexBinding(0, DefaultVertexFormat.POSITION_TEX_COLOR)
         .withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
+        .withCull(false)
+        .withDepthStencilState(Optional.empty())
         .build();
 
     public static final RenderType TEXT_NO_CULL = XaeroRenderType.createRenderType(
         "xaeroplus_text_no_cull",
-        RenderSetup.builder(TEXT_NO_CULL_RP)
+        RenderSetup.builder(oit -> TEXT_NO_CULL_RP)
             // todo: does this need to change when language/font is switched?
             .withTexture("Sampler0", Identifier.withDefaultNamespace("default/0"))
-            .useLightmap()
     );
 
     public static final RenderPipeline CUSTOM_MAP_RP = RenderPipeline.builder()
@@ -150,7 +157,7 @@ public class XaeroPlusShaders {
 
     public static final RenderType CUSTOM_MAP = XaeroRenderType.createRenderType(
         "xaeroplus_custom_map",
-        RenderSetup.builder(CUSTOM_MAP_RP)
+        RenderSetup.builder(oit -> CUSTOM_MAP_RP)
             .withTexture("Sampler0", WorldMap.guiTextures, () -> RenderSystem.getDevice().createSampler(AddressMode.CLAMP_TO_EDGE, AddressMode.CLAMP_TO_EDGE, FilterMode.LINEAR, FilterMode.NEAREST, 1, OptionalDouble.of(1.0)))
     );
 
@@ -173,7 +180,7 @@ public class XaeroPlusShaders {
 
     public static final RenderType CUSTOM_MAP_FRAME = XaeroRenderType.createRenderType(
         "xaeroplus_custom_map_frame",
-        RenderSetup.builder(CUSTOM_MAP_FRAME_RP)
+        RenderSetup.builder(oit -> CUSTOM_MAP_FRAME_RP)
             .withTexture("Sampler0", WorldMap.guiTextures, () -> RenderSystem.getDevice()
                 .createSampler(AddressMode.CLAMP_TO_EDGE, AddressMode.CLAMP_TO_EDGE, FilterMode.LINEAR, FilterMode.LINEAR, 1, OptionalDouble.of(1.0)))
     );

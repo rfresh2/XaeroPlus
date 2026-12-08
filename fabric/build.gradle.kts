@@ -68,12 +68,12 @@ dependencies {
 	modImplementation(libs.worldmap.fabric) { isTransitive = false }
 	modImplementation(libs.minimap.fabric) { isTransitive = false }
 	modImplementation(libs.xaerolib.fabric)
-	modImplementation(libs.baritone.fabric)
-    modRuntimeOnly(libs.immediatelyfast)
-    runtimeOnly("net.lenni0451:Reflect:1.6.1") // immediatelyfast jij
-	modImplementation(libs.modmenu)
+	modCompileOnly(libs.baritone.fabric)
+	modCompileOnly(libs.immediatelyfast)
+//    runtimeOnly("net.lenni0451:Reflect:1.6.1") // immediatelyfast jij
+	modCompileOnly(libs.modmenu)
     modCompileOnly(libs.sodium.fabric)
-    modRuntimeOnly(libs.spark.fabric)
+	modCompileOnly(libs.spark.fabric)
     implementation(shadow(libs.caffeine.get())!!)
 	implementation(shadow(libs.lambdaEvents.get())!!)
 	implementation(shadow(libs.oldbiomes.get())!!)
@@ -107,22 +107,16 @@ tasks {
 	}
 
 	register<ClientProductionRunTask>("runProdTest") {
-		jvmArgs = listOf("-DXP_CI_TEST", "-Dfabric.client.gametest", "-Dsodium.checks.issue2561=false")
+		jvmArgs = listOf("-DXP_CI_TEST", "-Dfabric.client.gametest", "-Dsodium.checks.issue2561=false", "-Drenderpearl.vulkan.allowcpudevice=true")
+		programArgs.addAll(providers.environmentVariable("MC_GRAPHICS_BACKEND")
+			.map { listOf("--graphicsBackend", it) }
+			.orElse(emptyList()))
 		mods.setFrom(gametestJar, shadowJar.get().archiveFile, productionRuntimeMods)
 
 		runDir = file("build/runProdTest")
 		useXVFB = true
 		doFirst {
 			runDir.get().asFile.deleteRecursively()
-			val gfxBackendVar = providers.environmentVariable("MC_GRAPHICS_BACKEND")
-			if (gfxBackendVar.isPresent) {
-				val optionsTxt = runDir.get().file("options.txt").asFile
-				optionsTxt.parentFile.mkdirs()
-				optionsTxt.writeText("""
-					version:4896
-					preferredGraphicsBackend:${gfxBackendVar.get()}
-				""".trimIndent())
-			}
 		}
 		outputs.upToDateWhen { false }
 	}

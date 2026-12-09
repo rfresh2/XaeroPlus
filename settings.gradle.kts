@@ -46,7 +46,7 @@ dependencyResolutionManagement {
             library("sqlite", "org.rfresh.xerial:sqlite-jdbc:3.54.1.0") // relocated xerial sqlite to avoid conflicts with other mods
 			library("immediatelyfast", "maven.modrinth:immediatelyfast:1.18.0+$minecraft_version-fabric")
 			library("immediatelyfast-neo", "maven.modrinth:immediatelyfast:1.18.0+$minecraft_version-neoforge")
-			library("modmenu", "maven.modrinth:modmenu:21.0.0")
+			library("modmenu", "maven.modrinth:modmenu:22.0.0-rc.1")
 			library("sodium-fabric", "net.caffeinemc:sodium-fabric:0.9.4+mc$minecraft_version")
             library("sodium-neoforge", "net.caffeinemc:sodium-neoforge-mod:0.9.4+mc$minecraft_version")
             library("spark-fabric", "maven.modrinth:spark:1.10.187-fabric")
@@ -61,6 +61,6 @@ dependencyResolutionManagement {
 include("common")
 include("fabric")
 //include("forge")
-//include("neo")
+include("neo")
 
 rootProject.name = "XaeroPlus"

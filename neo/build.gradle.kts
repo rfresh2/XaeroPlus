@@ -44,9 +44,9 @@ dependencies {
     modImplementation(libs.worldmap.neo) { isTransitive = false }
     modImplementation(libs.minimap.neo) { isTransitive = false }
     modImplementation(libs.xaerolib.neo)
-    modImplementation(libs.baritone.neoforge)
+    modCompileOnly(libs.baritone.neoforge)
     modCompileOnly(libs.sodium.neoforge)
-    modRuntimeOnly(libs.immediatelyfast.neo)
+//    modRuntimeOnly(libs.immediatelyfast.neo)
     forgeRuntimeLibrary(implementation(shadow(libs.sqlite.get())!!)!!)
     forgeRuntimeLibrary(implementation(shadow(libs.caffeine.get())!!)!!)
     forgeRuntimeLibrary(implementation(shadow(libs.lambdaEvents.get())!!)!!)

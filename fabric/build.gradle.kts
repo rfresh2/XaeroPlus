@@ -69,11 +69,11 @@ dependencies {
 	modImplementation(libs.minimap.fabric) { isTransitive = false }
 	modImplementation(libs.xaerolib.fabric)
 	modCompileOnly(libs.baritone.fabric)
-	modCompileOnly(libs.immediatelyfast)
-//    runtimeOnly("net.lenni0451:Reflect:1.6.1") // immediatelyfast jij
-	modCompileOnly(libs.modmenu)
-    modCompileOnly(libs.sodium.fabric)
-	modCompileOnly(libs.spark.fabric)
+	modRuntimeOnly(libs.immediatelyfast)
+    runtimeOnly("net.lenni0451:Reflect:1.6.1") // immediatelyfast jij
+	modImplementation(libs.modmenu)
+	modImplementation(libs.sodium.fabric)
+	modRuntimeOnly(libs.spark.fabric)
     implementation(shadow(libs.caffeine.get())!!)
 	implementation(shadow(libs.lambdaEvents.get())!!)
 	implementation(shadow(libs.oldbiomes.get())!!)

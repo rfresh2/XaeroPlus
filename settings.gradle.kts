@@ -28,8 +28,8 @@ dependencyResolutionManagement {
 		create("libs") {
 			library("fabric-loader", "net.fabricmc:fabric-loader:0.20.1")
 			library("forge", "net.minecraftforge:forge:26.2-64.0.8")
-			library("fabric-api", "net.fabricmc.fabric-api:fabric-api:0.169.3+26.4.1")
-			library("neoforge", "net.neoforged:neoforge:26.4.0.25-beta")
+			library("fabric-api", "net.fabricmc.fabric-api:fabric-api:0.169.4+26.4.1")
+			library("neoforge", "net.neoforged:neoforge:26.4.0.32-beta")
 			library("worldmap-fabric", "maven.modrinth:xaeros-world-map:fabric-$minecraft_version-$worldmap_version_fabric")
 			library("worldmap-forge", "maven.modrinth:xaeros-world-map:forge-$minecraft_version-$worldmap_version_forge")
 			library("worldmap-neo", "maven.modrinth:xaeros-world-map:neoforge-$minecraft_version-$worldmap_version_neo")

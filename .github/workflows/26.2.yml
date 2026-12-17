@@ -228,9 +228,6 @@ jobs:
       - name: Set CI Test Env Var
         run: echo "XP_CI_TEST=true" >> $GITHUB_ENV
 
-      - name: Set HMC Test Env Var
-        run: echo "HMC_TEST=true" >> $GITHUB_ENV
-
       - name: Setup Fabric Test Mods
         run: |
           mkdir -p run/mods && cp artifacts/${{ needs.build.outputs.xp_fabric }}.jar run/mods \
@@ -245,7 +242,7 @@ jobs:
           mc-runtime-test: fabric
           fabric-api: 0.156.0
           java: 25
-          xvfb: true
+          xvfb: false
           headlessmc-command: --jvm -Djava.awt.headless=true
           cache-mc: github
 
@@ -308,9 +305,6 @@ jobs:
       - name: Set CI Test Env Var
         run: echo "XP_CI_TEST=true" >> $GITHUB_ENV
 
-      - name: Set HMC Test Env Var
-        run: echo "HMC_TEST=true" >> $GITHUB_ENV
-
       - name: Setup Neo Test
         # xaero's maven version does not jij xaerolib for some reason
         # so just use modrinth for now
@@ -326,6 +320,6 @@ jobs:
           modloader: neoforge
           mc-runtime-test: neoforge
           java: 25
-          xvfb: true
+          xvfb: false
           headlessmc-command: --jvm -Djava.awt.headless=true
           cache-mc: github

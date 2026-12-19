@@ -28,8 +28,8 @@ dependencyResolutionManagement {
 		create("libs") {
 			library("fabric-loader", "net.fabricmc:fabric-loader:0.20.1")
 			library("forge", "net.minecraftforge:forge:26.2-64.0.8")
-			library("fabric-api", "net.fabricmc.fabric-api:fabric-api:0.169.4+26.4.1")
-			library("neoforge", "net.neoforged:neoforge:26.4.0.32-beta")
+			library("fabric-api", "net.fabricmc.fabric-api:fabric-api:0.170.0+26.4.1")
+			library("neoforge", "net.neoforged:neoforge:26.4.0.34-beta")
 			library("worldmap-fabric", "maven.modrinth:xaeros-world-map:fabric-$minecraft_version-$worldmap_version_fabric")
 			library("worldmap-forge", "maven.modrinth:xaeros-world-map:forge-$minecraft_version-$worldmap_version_forge")
 			library("worldmap-neo", "maven.modrinth:xaeros-world-map:neoforge-$minecraft_version-$worldmap_version_neo")
@@ -46,7 +46,7 @@ dependencyResolutionManagement {
             library("sqlite", "org.rfresh.xerial:sqlite-jdbc:3.55.0.0") // relocated xerial sqlite to avoid conflicts with other mods
 			library("immediatelyfast", "maven.modrinth:immediatelyfast:1.18.0+$minecraft_version-fabric")
 			library("immediatelyfast-neo", "maven.modrinth:immediatelyfast:1.18.0+$minecraft_version-neoforge")
-			library("modmenu", "maven.modrinth:modmenu:22.0.0-rc.1")
+			library("modmenu", "maven.modrinth:modmenu:22.0.0-rc.2")
 			library("sodium-fabric", "net.caffeinemc:sodium-fabric:0.9.4+mc$minecraft_version")
             library("sodium-neoforge", "net.caffeinemc:sodium-neoforge-mod:0.9.4+mc$minecraft_version")
             library("spark-fabric", "maven.modrinth:spark:1.10.201-fabric")

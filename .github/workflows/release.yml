@@ -48,7 +48,7 @@ on:
         type: string
 
 env:
-  MINECRAFT_VERSION: "26.4"
+  MINECRAFT_VERSION: "26.4.1"
 
 jobs:
   build:

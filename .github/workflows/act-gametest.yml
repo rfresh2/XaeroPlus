@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 env:
-  MINECRAFT_VERSION: "26.4"
+  MINECRAFT_VERSION: "26.4.1"
 
 jobs:
   build:
